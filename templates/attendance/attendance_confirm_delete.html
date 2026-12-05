@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Attendance | EduManage{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="card border-0 shadow-sm mx-auto" style="max-width: 550px;">
+        <div class="card-body p-4 text-center">
+
+            <i class="bi bi-exclamation-triangle text-danger"
+               style="font-size: 55px;"></i>
+
+            <h3 class="fw-bold mt-3">Delete Attendance?</h3>
+
+            <p class="text-muted">
+                Are you sure you want to delete the attendance record of
+                <strong>{{ record.student.full_name }}</strong>
+                for {{ record.date|date:"d M Y" }}?
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash"></i> Yes, Delete
+                </button>
+
+                <a href="{% url 'attendance:attendance_list' %}"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

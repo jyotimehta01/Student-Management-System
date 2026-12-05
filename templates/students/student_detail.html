@@ -1,0 +1,91 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Student Details | EduManage{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h2>Student Details</h2>
+        <p>Complete student information.</p>
+    </div>
+
+    <a href="{% url 'students:student_list' %}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back
+    </a>
+</div>
+
+<div class="content-card mt-4">
+
+    <div class="student-profile-heading">
+        <div class="student-avatar">
+            <i class="bi bi-person-fill"></i>
+        </div>
+
+        <div>
+            <h4>{{ student.full_name }}</h4>
+            <p>{{ student.admission_number }}</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <label class="detail-label">Full Name</label>
+            <p>{{ student.full_name }}</p>
+        </div>
+
+        <div class="col-md-6">
+            <label class="detail-label">Admission Number</label>
+            <p>{{ student.admission_number }}</p>
+        </div>
+
+        <div class="col-md-6">
+            <label class="detail-label">Gender</label>
+            <p>{{ student.gender }}</p>
+        </div>
+
+        <div class="col-md-6">
+            <label class="detail-label">Date of Birth</label>
+            <p>{{ student.date_of_birth|date:"d M Y" }}</p>
+        </div>
+
+        <div class="col-md-6">
+            <label class="detail-label">Email</label>
+            <p>{{ student.email }}</p>
+        </div>
+
+        <div class="col-md-6">
+            <label class="detail-label">Phone</label>
+            <p>{{ student.phone }}</p>
+        </div>
+
+        <div class="col-md-6">
+            <label class="detail-label">Admission Date</label>
+            <p>{{ student.admission_date|date:"d M Y" }}</p>
+        </div>
+
+        <div class="col-12">
+            <label class="detail-label">Address</label>
+            <p>{{ student.address }}</p>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <a href="{% url 'students:student_edit' student.pk %}"
+       class="btn btn-warning text-white">
+        <i class="bi bi-pencil-fill"></i> Edit Student
+    </a>
+
+    <a href="{% url 'students:student_delete' student.pk %}"
+       class="btn btn-danger">
+        <i class="bi bi-trash-fill"></i> Delete Student
+    </a>
+
+</div>
+
+{% endblock %}

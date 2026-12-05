@@ -1,0 +1,127 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Dashboard | EduManage{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h2>Welcome to EduManage! 👋</h2>
+        <p>Here's what's happening in your institution today.</p>
+    </div>
+
+    <span class="date-badge">
+        <i class="bi bi-calendar3"></i> Academic Dashboard
+    </span>
+</div>
+
+<div class="row g-4 mt-2">
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card blue">
+            <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+            <p>Total Students</p>
+            <h2>{{ total_students }}</h2>
+            <small>Registered Students</small>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card purple">
+            <div class="stat-icon"><i class="bi bi-person-workspace"></i></div>
+            <p>Total Teachers</p>
+            <h2>{{ total_teachers }}</h2>
+            <small>Teaching Staff</small>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card green">
+            <div class="stat-icon"><i class="bi bi-book-half"></i></div>
+            <p>Total Courses</p>
+            <h2>{{ total_courses }}</h2>
+            <small>Available Courses</small>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card orange">
+            <div class="stat-icon"><i class="bi bi-calendar-check-fill"></i></div>
+            <p>Attendance</p>
+            <h2>{{ total_attendance }}</h2>
+            <small>Attendance Records</small>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4 mt-3">
+
+    <div class="col-lg-8">
+        <div class="content-card">
+            <h5>Quick Overview</h5>
+            <p>Manage your institution from one place.</p>
+
+            <div class="quick-actions">
+
+                <a href="#" class="action-item">
+                    <div class="action-icon student-icon">
+                        <i class="bi bi-person-plus-fill"></i>
+                    </div>
+                    <span>Add Student</span>
+                </a>
+
+                <a href="#" class="action-item">
+                    <div class="action-icon teacher-icon">
+                        <i class="bi bi-person-badge-fill"></i>
+                    </div>
+                    <span>Add Teacher</span>
+                </a>
+
+                <a href="#" class="action-item">
+                    <div class="action-icon course-icon">
+                        <i class="bi bi-journal-plus"></i>
+                    </div>
+                    <span>Add Course</span>
+                </a>
+
+                <a href="#" class="action-item">
+                    <div class="action-icon attendance-icon">
+                        <i class="bi bi-calendar-check-fill"></i>
+                    </div>
+                    <span>Mark Attendance</span>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="content-card">
+            <h5>System Information</h5>
+
+            <div class="info-row">
+                <span>Application</span>
+                <strong>EduManage</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Backend</span>
+                <strong>Django</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Database</span>
+                <strong>SQLite</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Status</span>
+                <strong class="text-success">Active</strong>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
