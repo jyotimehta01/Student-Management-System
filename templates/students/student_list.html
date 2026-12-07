@@ -25,9 +25,11 @@
                 placeholder="Search by name, admission number, email or phone..."
                 value="{{ search }}"
             >
+
             <button type="submit" class="btn btn-primary">
                 <i class="bi bi-search me-1"></i> Search
             </button>
+
             <a href="{% url 'students:student_list' %}" class="btn btn-outline-secondary">
                 Reset
             </a>
@@ -38,7 +40,7 @@
 <div class="card border-0 shadow-sm">
     <div class="card-header bg-transparent py-3 d-flex justify-content-between align-items-center">
         <h5 class="mb-0 fw-bold">Student Records</h5>
-        <span class="badge bg-primary">{{ total_students }} Students</span>
+        <span class="badge record-count-badge">{{ total_students }} Students</span>
     </div>
 
     <div class="card-body p-0">
@@ -98,6 +100,7 @@
                                     Start by adding your first student.
                                 {% endif %}
                             </p>
+
                             {% if not search %}
                             <a href="{% url 'students:student_add' %}" class="btn btn-primary">
                                 <i class="bi bi-plus-lg me-1"></i> Add Student

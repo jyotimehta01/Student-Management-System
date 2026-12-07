@@ -15,11 +15,14 @@
     </span>
 </div>
 
+<!-- Statistics Cards -->
 <div class="row g-4 mt-2">
 
     <div class="col-md-6 col-xl-3">
         <div class="stat-card blue">
-            <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+            <div class="stat-icon">
+                <i class="bi bi-people-fill"></i>
+            </div>
             <p>Total Students</p>
             <h2>{{ total_students }}</h2>
             <small>Registered Students</small>
@@ -28,7 +31,9 @@
 
     <div class="col-md-6 col-xl-3">
         <div class="stat-card purple">
-            <div class="stat-icon"><i class="bi bi-person-workspace"></i></div>
+            <div class="stat-icon">
+                <i class="bi bi-person-workspace"></i>
+            </div>
             <p>Total Teachers</p>
             <h2>{{ total_teachers }}</h2>
             <small>Teaching Staff</small>
@@ -37,7 +42,9 @@
 
     <div class="col-md-6 col-xl-3">
         <div class="stat-card green">
-            <div class="stat-icon"><i class="bi bi-book-half"></i></div>
+            <div class="stat-icon">
+                <i class="bi bi-book-half"></i>
+            </div>
             <p>Total Courses</p>
             <h2>{{ total_courses }}</h2>
             <small>Available Courses</small>
@@ -46,7 +53,9 @@
 
     <div class="col-md-6 col-xl-3">
         <div class="stat-card orange">
-            <div class="stat-icon"><i class="bi bi-calendar-check-fill"></i></div>
+            <div class="stat-icon">
+                <i class="bi bi-calendar-check-fill"></i>
+            </div>
             <p>Attendance</p>
             <h2>{{ total_attendance }}</h2>
             <small>Attendance Records</small>
@@ -55,37 +64,39 @@
 
 </div>
 
+<!-- Quick Overview -->
 <div class="row g-4 mt-3">
 
-    <div class="col-lg-8">
+    <div class="col-12">
         <div class="content-card">
+
             <h5>Quick Overview</h5>
             <p>Manage your institution from one place.</p>
 
             <div class="quick-actions">
 
-                <a href="#" class="action-item">
+                <a href="{% url 'students:student_add' %}" class="action-item">
                     <div class="action-icon student-icon">
                         <i class="bi bi-person-plus-fill"></i>
                     </div>
                     <span>Add Student</span>
                 </a>
 
-                <a href="#" class="action-item">
+                <a href="{% url 'teachers:teacher_add' %}" class="action-item">
                     <div class="action-icon teacher-icon">
                         <i class="bi bi-person-badge-fill"></i>
                     </div>
                     <span>Add Teacher</span>
                 </a>
 
-                <a href="#" class="action-item">
+                <a href="{% url 'courses:course_add' %}" class="action-item">
                     <div class="action-icon course-icon">
                         <i class="bi bi-journal-plus"></i>
                     </div>
                     <span>Add Course</span>
                 </a>
 
-                <a href="#" class="action-item">
+                <a href="{% url 'attendance:attendance_add' %}" class="action-item">
                     <div class="action-icon attendance-icon">
                         <i class="bi bi-calendar-check-fill"></i>
                     </div>
@@ -93,35 +104,153 @@
                 </a>
 
             </div>
-        </div>
-    </div>
 
-    <div class="col-lg-4">
-        <div class="content-card">
-            <h5>System Information</h5>
-
-            <div class="info-row">
-                <span>Application</span>
-                <strong>EduManage</strong>
-            </div>
-
-            <div class="info-row">
-                <span>Backend</span>
-                <strong>Django</strong>
-            </div>
-
-            <div class="info-row">
-                <span>Database</span>
-                <strong>SQLite</strong>
-            </div>
-
-            <div class="info-row">
-                <span>Status</span>
-                <strong class="text-success">Active</strong>
-            </div>
         </div>
     </div>
 
 </div>
+
+<!-- Upcoming Events & Institution Chart -->
+<div class="row g-4 mt-3">
+
+    <!-- Upcoming Events -->
+    <div class="col-lg-7">
+        <div class="content-card h-100">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h5 class="mb-1">
+                        <i class="bi bi-calendar-event me-2"></i>
+                        Upcoming Events
+                    </h5>
+                    <p class="text-muted mb-0 small">
+                        Your upcoming academic events
+                    </p>
+                </div>
+
+                <a href="{% url 'calendar_app:event_list' %}" class="btn btn-primary btn-sm">
+                    View Calendar
+                    <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+
+            {% for event in upcoming_events %}
+
+            <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                <div>
+                    <h6 class="mb-1">{{ event.title }}</h6>
+                    <small class="text-muted">{{ event.event_type }}</small>
+                </div>
+
+                <span class="badge bg-primary">
+                    {{ event.event_date|date:"d M Y" }}
+                </span>
+            </div>
+
+            {% empty %}
+
+            <div class="text-center py-4">
+                <i class="bi bi-calendar-x fs-2 text-muted"></i>
+                <p class="text-muted mt-2 mb-0">
+                    No upcoming events.
+                </p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <!-- Institution Overview Chart -->
+    <div class="col-lg-5">
+        <div class="content-card h-100">
+
+            <h5 class="mb-1">
+                <i class="bi bi-bar-chart-fill me-2"></i>
+                Institution Overview
+            </h5>
+
+            <p class="text-muted small mb-3">
+                Students, teachers and courses
+            </p>
+
+            <div style="height: 230px; position: relative;">
+                <canvas id="institutionChart"></canvas>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Django Data -->
+{{ total_students|json_script:"students-data" }}
+{{ total_teachers|json_script:"teachers-data" }}
+{{ total_courses|json_script:"courses-data" }}
+
+<script>
+    const students = JSON.parse(
+        document.getElementById('students-data').textContent
+    );
+
+    const teachers = JSON.parse(
+        document.getElementById('teachers-data').textContent
+    );
+
+    const courses = JSON.parse(
+        document.getElementById('courses-data').textContent
+    );
+
+    const chartCanvas = document.getElementById('institutionChart');
+
+    new Chart(chartCanvas, {
+        type: 'bar',
+
+        data: {
+            labels: ['Students', 'Teachers', 'Courses'],
+
+            datasets: [{
+                label: 'Total Records',
+                data: [students, teachers, courses],
+
+
+                backgroundColor: [
+                    '#F07868',  // Students - Coral
+                    '#FFAA9D',  // Teachers - Light Pink
+                    '#FFD0A8'   // Courses - Light Peach
+                ],
+
+
+
+
+                borderRadius: 7,
+                barThickness: 35
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+</script>
 
 {% endblock %}

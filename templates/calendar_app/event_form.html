@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">{{ title }}</h2>
+        <p class="text-muted">Manage calendar event information</p>
+    </div>
+
+    <div class="content-card p-4">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Event Title</label>
+                {{ form.title }}
+                {{ form.title.errors }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                {{ form.description }}
+                {{ form.description.errors }}
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Event Date</label>
+                    {{ form.event_date }}
+                    {{ form.event_date.errors }}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Event Category</label>
+                    {{ form.event_type }}
+                    {{ form.event_type.errors }}
+                </div>
+
+            </div>
+
+            <div class="d-flex gap-2 mt-3">
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg"></i> Save Event
+                </button>
+
+                <a href="{% url 'calendar_app:event_list' %}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

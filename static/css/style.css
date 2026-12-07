@@ -1,5 +1,5 @@
 ﻿/* =========================
-   GLOBAL
+   GLOBAL THEME
 ========================= */
 
 * {
@@ -9,12 +9,17 @@
 }
 
 body {
-    --page-bg: #f4f7fb;
-    --card-bg: #ffffff;
-    --text-color: #263449;
-    --muted-color: #8995a7;
-    --border-color: #e8edf4;
-    --soft-bg: #f7f9fc;
+    --page-bg: #FFF3EF;
+    --card-bg: #FFFFFF;
+    --text-color: #29364A;
+    --muted-color: #9299A5;
+    --border-color: #F3E5E1;
+    --soft-bg: #FFF0EB;
+
+    --primary: #F07868;
+    --primary-dark: #E56859;
+    --sidebar-bg: #FF9B8F;
+    --sidebar-active: #F07868;
 
     background: var(--page-bg);
     color: var(--text-color);
@@ -22,17 +27,44 @@ body {
     transition: background 0.3s, color 0.3s;
 }
 
-/* DARK THEME */
+/* =========================
+   DARK MODE
+========================= */
 
 body[data-theme="dark"] {
-    --page-bg: #101a2b;
-    --card-bg: #1b2940;
-    --text-color: #e6edf7;
-    --muted-color: #a4b2c7;
-    --border-color: #30415b;
-    --soft-bg: #23334d;
+    --page-bg: #211A24;
+    --card-bg: #302431;
+    --text-color: #FFF4F0;
+    --muted-color: #C6B3BC;
+    --border-color: #51404C;
+    --soft-bg: #3C2D39;
+
+    --primary: #FF9585;
+    --primary-dark: #F07868;
+    --sidebar-bg: #35242F;
+    --sidebar-active: #60404B;
 
     color-scheme: dark;
+}
+
+body[data-theme="dark"] .content-card,
+body[data-theme="dark"] .stat-card {
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+}
+
+body[data-theme="dark"] .welcome-section h2 {
+    color: var(--text-color);
+}
+
+body[data-theme="dark"] .date-badge {
+    background: #49323C;
+    color: #FFAA9D;
+}
+
+body[data-theme="dark"] .action-item:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 14px rgba(255, 149, 133, 0.15);
 }
 
 /* =========================
@@ -46,26 +78,28 @@ body[data-theme="dark"] {
     top: 0;
     left: 0;
     z-index: 1050;
-    background: #172b4d;
+    background: var(--sidebar-bg);
     padding: 25px 18px;
     color: white;
     overflow-y: auto;
+    transition: background 0.3s;
 }
 
 .brand {
     font-size: 23px;
     font-weight: 700;
     margin-bottom: 40px;
+    color: #FFFFFF;
 }
 
 .brand i {
-    color: #48c6c2;
+    color: #FFFFFF;
     margin-right: 10px;
 }
 
 .menu-heading {
     font-size: 11px;
-    color: #8fa6c5;
+    color: rgba(255, 255, 255, 0.8);
     margin: 25px 10px 12px;
     letter-spacing: 1px;
 }
@@ -73,9 +107,9 @@ body[data-theme="dark"] {
 .menu-link {
     display: block;
     padding: 12px 14px;
-    color: #c7d3e5;
+    color: #FFFFFF;
     text-decoration: none;
-    border-radius: 8px;
+    border-radius: 25px;
     margin-bottom: 7px;
     transition: 0.3s;
 }
@@ -87,8 +121,8 @@ body[data-theme="dark"] {
 
 .menu-link:hover,
 .menu-link.active {
-    background: #28476d;
-    color: #55d6ce;
+    background: var(--sidebar-active);
+    color: #FFFFFF;
 }
 
 .mobile-close {
@@ -142,10 +176,12 @@ body[data-theme="dark"] {
 
 .profile i {
     font-size: 28px;
-    color: #368d9b;
+    color: var(--primary);
 }
 
-/* BUTTONS */
+/* =========================
+   BUTTONS
+========================= */
 
 .icon-button,
 .theme-toggle {
@@ -165,8 +201,8 @@ body[data-theme="dark"] {
 
 .theme-toggle:hover,
 .icon-button:hover {
-    background: #28476d;
-    color: #55d6ce;
+    background: var(--primary);
+    color: #FFFFFF;
 }
 
 /* =========================
@@ -199,14 +235,14 @@ body[data-theme="dark"] {
 }
 
 .date-badge {
-    background: #e2f5f4;
-    color: #278b88;
+    background: #FFE5DF;
+    color: #D96D60;
     padding: 10px 16px;
     border-radius: 8px;
 }
 
 /* =========================
-   DASHBOARD CARDS
+   DASHBOARD STAT CARDS
 ========================= */
 
 .stat-card {
@@ -214,8 +250,14 @@ body[data-theme="dark"] {
     color: var(--text-color);
     padding: 23px;
     border-radius: 13px;
-    box-shadow: 0 3px 15px rgba(30, 50, 80, 0.05);
+    box-shadow: 0 4px 16px rgba(180, 105, 90, 0.07);
     border-left: 4px solid;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(180, 105, 90, 0.12);
 }
 
 .stat-card p {
@@ -243,39 +285,39 @@ body[data-theme="dark"] {
 }
 
 .blue {
-    border-color: #4385ed;
+    border-color: #5795FF;
 }
 
 .blue .stat-icon {
-    background: #e7f0ff;
-    color: #4385ed;
+    background: #E9F1FF;
+    color: #5795FF;
 }
 
 .purple {
-    border-color: #9370db;
+    border-color: #B58AFF;
 }
 
 .purple .stat-icon {
-    background: #f0eaff;
-    color: #9370db;
+    background: #F2EAFF;
+    color: #A77AEF;
 }
 
 .green {
-    border-color: #24aa83;
+    border-color: #35C99A;
 }
 
 .green .stat-icon {
-    background: #e2f7ef;
-    color: #24aa83;
+    background: #E4F8F0;
+    color: #27B486;
 }
 
 .orange {
-    border-color: #ed9b42;
+    border-color: #F5A65B;
 }
 
 .orange .stat-icon {
-    background: #fff0df;
-    color: #ed9b42;
+    background: #FFF0E0;
+    color: #E99A48;
 }
 
 /* =========================
@@ -287,8 +329,9 @@ body[data-theme="dark"] {
     color: var(--text-color);
     padding: 25px;
     border-radius: 13px;
-    box-shadow: 0 3px 15px rgba(30, 50, 80, 0.05);
+    box-shadow: 0 4px 16px rgba(180, 105, 90, 0.06);
     height: 100%;
+    transition: 0.3s;
 }
 
 .content-card h5 {
@@ -301,7 +344,9 @@ body[data-theme="dark"] {
     margin-top: 8px;
 }
 
-/* QUICK ACTIONS */
+/* =========================
+   QUICK ACTIONS
+========================= */
 
 .quick-actions {
     display: grid;
@@ -327,7 +372,8 @@ body[data-theme="dark"] {
 
 .action-item:hover {
     transform: translateY(-3px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(240, 120, 104, 0.12);
 }
 
 .action-icon {
@@ -342,26 +388,28 @@ body[data-theme="dark"] {
 }
 
 .student-icon {
-    background: #e5efff;
-    color: #4385ed;
+    background: #E9F1FF;
+    color: #5795FF;
 }
 
 .teacher-icon {
-    background: #f0eaff;
-    color: #9370db;
+    background: #F2EAFF;
+    color: #A77AEF;
 }
 
 .course-icon {
-    background: #e2f7ef;
-    color: #24aa83;
+    background: #E4F8F0;
+    color: #27B486;
 }
 
 .attendance-icon {
-    background: #fff0df;
-    color: #ed9b42;
+    background: #FFF0E0;
+    color: #E99A48;
 }
 
-/* INFO ROW */
+/* =========================
+   INFO ROW
+========================= */
 
 .info-row {
     display: flex;
@@ -373,6 +421,136 @@ body[data-theme="dark"] {
 
 .info-row span {
     color: var(--muted-color);
+}
+
+/* =========================
+   TABLES
+========================= */
+
+.table {
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.table thead th {
+    background: var(--soft-bg);
+    color: var(--text-color);
+    font-weight: 600;
+    border-color: var(--border-color);
+}
+
+.table tbody td {
+    color: var(--text-color);
+    border-color: var(--border-color);
+    vertical-align: middle;
+}
+
+.table tbody tr:hover {
+    background: var(--soft-bg);
+}
+
+/* =========================
+   FORMS
+========================= */
+
+.form-control,
+.form-select {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.form-control::placeholder {
+    color: var(--muted-color);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(240, 120, 104, 0.15);
+}
+
+/* =========================
+   PRIMARY BUTTONS
+========================= */
+
+.btn-primary,
+button.btn-primary,
+a.btn-primary {
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+
+.btn-primary:hover,
+button.btn-primary:hover,
+a.btn-primary:hover {
+    background-color: var(--primary-dark) !important;
+    border-color: var(--primary-dark) !important;
+    color: #FFFFFF !important;
+}
+
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--primary-dark) !important;
+    border-color: var(--primary-dark) !important;
+    box-shadow: 0 0 0 0.2rem rgba(240, 120, 104, 0.2) !important;
+}
+
+/* Other action buttons */
+
+.btn-secondary,
+.btn-success,
+.btn-info,
+.btn-warning,
+.btn-dark {
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: #FFFFFF !important;
+}
+
+.btn-secondary:hover,
+.btn-success:hover,
+.btn-info:hover,
+.btn-warning:hover,
+.btn-dark:hover {
+    background-color: var(--primary-dark) !important;
+    border-color: var(--primary-dark) !important;
+    color: #FFFFFF !important;
+}
+
+/* Keep delete buttons red */
+
+.btn-danger {
+    background-color: #E85D68 !important;
+    border-color: #E85D68 !important;
+    color: #FFFFFF !important;
+}
+
+/* =========================
+   RECORD COUNT
+========================= */
+
+.record-count-badge {
+    background-color: var(--primary) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--primary) !important;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================
+   BADGES
+========================= */
+
+.badge.bg-primary {
+    background-color: var(--primary) !important;
+    color: #FFFFFF !important;
 }
 
 /* =========================
@@ -402,6 +580,11 @@ body[data-theme="dark"] .table {
     --bs-table-border-color: var(--border-color);
 }
 
+body[data-theme="dark"] .table thead th {
+    background: var(--soft-bg);
+    color: var(--text-color);
+}
+
 body[data-theme="dark"] .form-control,
 body[data-theme="dark"] .form-select {
     background-color: var(--soft-bg);
@@ -417,10 +600,21 @@ body[data-theme="dark"] .form-control:focus,
 body[data-theme="dark"] .form-select:focus {
     background-color: var(--soft-bg);
     color: var(--text-color);
+    border-color: var(--primary);
 }
 
 body[data-theme="dark"] .alert {
     color: var(--text-color);
+}
+
+body[data-theme="dark"] .btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+body[data-theme="dark"] .btn-outline-primary:hover {
+    background: var(--primary);
+    color: #FFFFFF;
 }
 
 /* =========================
@@ -428,8 +622,8 @@ body[data-theme="dark"] .alert {
 ========================= */
 
 footer {
-    background: #172b4d;
-    color: #c7d3e5;
+    background: #F07868;
+    color: #FFFFFF;
     text-align: center;
     padding: 17px;
     font-size: 13px;

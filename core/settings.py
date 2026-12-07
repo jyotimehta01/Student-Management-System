@@ -72,6 +72,8 @@ INSTALLED_APPS = [
     'attendance',
     'results',
     'reports',
+    'assignments',
+    'calendar_app',
 ]
 
 
